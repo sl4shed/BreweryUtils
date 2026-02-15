@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "brewery-utils",
+	"version": "${version}",
+	"name": "Brewery Utils",
+	"description": "Some QOL features for brewing!",
+	"authors": [
+		"Slashed"
+	],
+	"contact": {
+		"homepage": "https://sl4shed.xyz/",
+		"sources": "https://github.com/sl4shed/BreweryUtils"
+	},
+	"license": "MIT",
+	"icon": "assets/brewery-utils/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"xyz.sl4shed.BreweryUtils"
+		],
+		"client": [
+			"xyz.sl4shed.BreweryUtilsClient"
+		]
+	},
+	"mixins": [
+		"brewery-utils.mixins.json",
+		{
+			"config": "brewery-utils.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
