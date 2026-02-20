@@ -8,7 +8,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import xyz.sl4shed.blocks.GlassCauldronBlock;
 
 import java.util.function.Function;
 
@@ -41,5 +43,13 @@ public class ModBlocks {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BreweryUtils.MOD_ID, name));
     }
 
-    public static void initialize() {}
+    public static void initialize() {
+        final Block GLASS_CAULDRON = register(
+                "glass_cauldron",
+                GlassCauldronBlock::new,
+                BlockBehaviour.Properties.of().sound(SoundType.GLASS),
+                true
+        );
+
+    }
 }

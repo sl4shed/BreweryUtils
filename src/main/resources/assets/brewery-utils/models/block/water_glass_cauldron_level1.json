@@ -1,0 +1,11 @@
+{
+  "parent": "brewery-utils:block/template_glass_cauldron_level1",
+  "textures": {
+    "bottom": "brewery-utils:block/glass_cauldron_bottom",
+    "content": "minecraft:block/water_still",
+    "inside": "brewery-utils:block/glass_cauldron_inner",
+    "particle": "brewery-utils:block/glass_cauldron_side",
+    "side": "brewery-utils:block/glass_cauldron_side",
+    "top": "brewery-utils:block/glass_cauldron_top"
+  }
+}

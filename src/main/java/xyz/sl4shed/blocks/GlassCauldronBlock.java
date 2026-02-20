@@ -66,10 +66,7 @@ public class GlassCauldronBlock extends AbstractCauldronBlock {
             level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(blockState2));
             level.levelEvent(1047, blockPos, 0);
         } else if (fluid == Fluids.LAVA) {
-            BlockState blockState2 = Blocks.LAVA_CAULDRON.defaultBlockState();
-            level.setBlockAndUpdate(blockPos, blockState2);
-            level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(blockState2));
-            level.levelEvent(1046, blockPos, 0);
+            level.destroyBlock(blockPos, false);
         }
     }
 }

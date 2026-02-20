@@ -20,5 +20,6 @@ public class BreweryUtils implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+		ModBlocks.initialize();
 	}
 }
