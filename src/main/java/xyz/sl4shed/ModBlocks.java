@@ -1,18 +1,22 @@
 package xyz.sl4shed;
 
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Registry;
+import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import xyz.sl4shed.blocks.GlassCauldronBlock;
+import xyz.sl4shed.blocks.WaterGlassCauldronBlock;
 
 import java.util.function.Function;
 
@@ -45,14 +49,36 @@ public class ModBlocks {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BreweryUtils.MOD_ID, name));
     }
 
-    public static void initialize() {
-        BlockRenderLayerMap.putBlock(ModBlocks.GLASS_CAULDRON, ChunkSectionLayer.TRANSLUCENT);
-    }
-
     public static final Block GLASS_CAULDRON = register(
             "glass_cauldron",
             GlassCauldronBlock::new,
             BlockBehaviour.Properties.of().sound(SoundType.GLASS),
             true
     );
+
+    public static final Block WATER_GLASS_CAULDRON = register(
+            "water_glass_cauldron",
+            WaterGlassCauldronBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON).sound(SoundType.GLASS),
+            true
+    );
+
+    public static void initialize() {
+//        CauldronInteraction.EMPTY.map().put(
+//                net.minecraft.world.item.Items.WATER_BUCKET,
+//                CauldronInteraction.EMPTY.map().get(net.minecraft.world.item.Items.WATER_BUCKET)
+//        );
+//
+//        CauldronInteraction.EMPTY.map().put(
+//                Items.WATER_BUCKET,
+//                (state, level, pos, player, hand, stack) -> {
+//                    if (!level.isClientSide()) {
+//                        level.setBlockAndUpdate(pos,
+//                                ModBlocks.WATER_GLASS_CAULDRON.defaultBlockState());
+//                        player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+//                    }
+//                    return InteractionResult.SUCCESS;
+//                }
+//        );
+    }
 }

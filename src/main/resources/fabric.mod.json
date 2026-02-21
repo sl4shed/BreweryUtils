@@ -22,13 +22,6 @@
 			"xyz.sl4shed.BreweryUtilsClient"
 		]
 	},
-	"mixins": [
-		"brewery-utils.mixins.json",
-		{
-			"config": "brewery-utils.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.18.4",
 		"minecraft": "~1.21.11",
