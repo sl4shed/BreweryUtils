@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import xyz.sl4shed.ModBlocks;
 
 public class GlassCauldronBlock extends AbstractCauldronBlock {
     public static final MapCodec<GlassCauldronBlock> CODEC = simpleCodec(GlassCauldronBlock::new);
@@ -44,10 +45,10 @@ public class GlassCauldronBlock extends AbstractCauldronBlock {
     public void handlePrecipitation(BlockState blockState, Level level, BlockPos blockPos, Biome.Precipitation precipitation) {
         if (shouldHandlePrecipitation(level, precipitation)) {
             if (precipitation == Biome.Precipitation.RAIN) {
-                level.setBlockAndUpdate(blockPos, Blocks.WATER_CAULDRON.defaultBlockState());
+                level.setBlockAndUpdate(blockPos, Blocks.WATER_GLASS_CAULDRON.defaultBlockState());
                 level.gameEvent(null, GameEvent.BLOCK_CHANGE, blockPos);
             } else if (precipitation == Biome.Precipitation.SNOW) {
-                level.setBlockAndUpdate(blockPos, Blocks.POWDER_SNOW_CAULDRON.defaultBlockState());
+                level.setBlockAndUpdate(blockPos, Blocks.POWDER_SNOW_GLASS_CAULDRON.defaultBlockState());
                 level.gameEvent(null, GameEvent.BLOCK_CHANGE, blockPos);
             }
         }
@@ -61,12 +62,14 @@ public class GlassCauldronBlock extends AbstractCauldronBlock {
     @Override
     protected void receiveStalactiteDrip(BlockState blockState, Level level, BlockPos blockPos, Fluid fluid) {
         if (fluid == Fluids.WATER) {
-            BlockState blockState2 = Blocks.WATER_CAULDRON.defaultBlockState();
+            BlockState blockState2 = Blocks.GLASS_WATER_CAULDRON.defaultBlockState();
             level.setBlockAndUpdate(blockPos, blockState2);
             level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(blockState2));
             level.levelEvent(1047, blockPos, 0);
         } else if (fluid == Fluids.LAVA) {
             level.destroyBlock(blockPos, false);
+            BlockState lava = Blocks.LAVA.defaultBlockState();
+            level.setBlockAndUpdate(blockPos, lava);
         }
     }
 }

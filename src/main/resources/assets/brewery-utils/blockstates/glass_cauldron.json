@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "minecraft:block/glass_cauldron"
+      "model": "brewery-utils:block/glass_cauldron"
     }
   }
 }

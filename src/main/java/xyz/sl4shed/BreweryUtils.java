@@ -2,6 +2,8 @@ package xyz.sl4shed;
 
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

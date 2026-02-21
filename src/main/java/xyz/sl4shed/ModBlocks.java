@@ -1,5 +1,7 @@
 package xyz.sl4shed;
 
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -44,12 +46,13 @@ public class ModBlocks {
     }
 
     public static void initialize() {
-        final Block GLASS_CAULDRON = register(
-                "glass_cauldron",
-                GlassCauldronBlock::new,
-                BlockBehaviour.Properties.of().sound(SoundType.GLASS),
-                true
-        );
-
+        BlockRenderLayerMap.putBlock(ModBlocks.GLASS_CAULDRON, ChunkSectionLayer.TRANSLUCENT);
     }
+
+    public static final Block GLASS_CAULDRON = register(
+            "glass_cauldron",
+            GlassCauldronBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.GLASS),
+            true
+    );
 }
